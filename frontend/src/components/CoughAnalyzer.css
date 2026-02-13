@@ -1,0 +1,310 @@
+/* File: frontend/src/components/CoughAnalyzer.css */
+
+.cough-analyzer-container {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.cough-analyzer-container h1 {
+  font-size: 1.75em;
+  margin-bottom: 0.5em;
+  color: var(--text-primary);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.subtitle {
+  font-size: 1em;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+  max-width: 600px;
+}
+
+.recorder-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 40px;
+  margin-bottom: 25px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.record-btn {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--bg-body);
+  border: 4px solid var(--primary-color);
+  color: var(--primary-color);
+  font-size: 3em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 0 10px rgba(14, 116, 144, 0.05);
+  /* Tint of primary */
+}
+
+.record-btn:hover {
+  transform: scale(1.05);
+  background: var(--primary-color);
+  color: white;
+  box-shadow: 0 4px 20px rgba(14, 116, 144, 0.3);
+}
+
+.recording-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.recording-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--danger-color);
+}
+
+.pulse {
+  width: 12px;
+  height: 12px;
+  background: var(--danger-color);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.recording-time {
+  font-size: 2.5em;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stop-record-btn {
+  background: var(--danger-color);
+  color: white;
+  padding: 12px 30px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stop-record-btn:hover:not(:disabled) {
+  background: #dc2626;
+  /* Darker red */
+  transform: translateY(-1px);
+}
+
+.tips-box {
+  background: rgba(59, 130, 246, 0.05);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  color: var(--info-color);
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 25px;
+  font-size: 0.9em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.results-panel {
+  animation: fadeUp 0.5s ease-out;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 30px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+
+.cough-type-indicator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 25px;
+  background: var(--bg-body);
+  border: 1px solid var(--border-color);
+}
+
+.cough-type {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.risk-level {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.severity-info {
+  background: var(--bg-body);
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  border-left: 4px solid var(--warning-color);
+  margin-bottom: 25px;
+}
+
+.severity-info h3 {
+  margin: 0 0 10px 0;
+  color: var(--warning-color);
+  font-size: 0.9em;
+  text-transform: uppercase;
+}
+
+.severity-text {
+  font-size: 1.1em;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.metric-box {
+  background: var(--bg-body);
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+.metric-box label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.8em;
+  margin-bottom: 5px;
+  font-weight: 600;
+}
+
+.metric-box span {
+  display: block;
+  font-size: 1.25em;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.pattern-analysis,
+.conditions-prediction {
+  background: var(--bg-body);
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.pattern-analysis h4,
+.conditions-prediction h4 {
+  margin-top: 0;
+  color: var(--text-primary);
+  font-size: 1em;
+  margin-bottom: 15px;
+}
+
+.pattern-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pattern-item {
+  background: var(--bg-card);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  font-size: 0.9em;
+  color: var(--text-secondary);
+}
+
+.pattern-item strong {
+  color: var(--primary-color);
+}
+
+.conditions-prediction ul,
+.recommendations ul {
+  list-style: none;
+}
+
+.conditions-prediction li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.conditions-prediction li:last-child {
+  border-bottom: none;
+}
+
+.urgent-alert {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: var(--danger-color);
+  padding: 20px;
+  border-radius: var(--radius-sm);
+  text-align: center;
+  font-weight: 600;
+  margin-top: 30px;
+}

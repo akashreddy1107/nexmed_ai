@@ -1,0 +1,376 @@
+/* File: frontend/src/components/SMSHealthGateway.css */
+
+.sms-gateway {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 100px);
+  /* Adjust based on header/padding */
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.status-bar {
+  padding: 12px 20px;
+  background: var(--bg-sidebar);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9em;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.status-bar.connected {
+  color: var(--success-color);
+}
+
+.status-bar.disconnected {
+  color: var(--danger-color);
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.connected .status-indicator {
+  background: var(--success-color);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.disconnected .status-indicator {
+  background: var(--danger-color);
+}
+
+.emergency-badge {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger-color);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75em;
+  font-weight: 600;
+  margin-left: auto;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.gateway-container {
+  display: grid;
+  grid-template-columns: 280px 1fr 300px;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Conversation List */
+.conversation-list {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.conversation-list h3 {
+  padding: 20px;
+  margin: 0;
+  font-size: 1.1em;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.conversation-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.no-conversations {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+}
+
+.no-conversations span {
+  font-size: 2em;
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+.conversation-item {
+  padding: 12px 15px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.conversation-item:hover {
+  background: var(--bg-body);
+}
+
+.conversation-item.active {
+  background: rgba(14, 116, 144, 0.1);
+  /* Primary tint */
+  border-color: rgba(14, 116, 144, 0.2);
+}
+
+.conv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.conv-phone {
+  font-weight: 600;
+  font-size: 0.9em;
+  color: var(--text-primary);
+}
+
+.unread-badge {
+  background: var(--primary-color);
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.7em;
+  font-weight: 600;
+}
+
+.conv-last {
+  font-size: 0.85em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conv-time {
+  font-size: 0.75em;
+  color: var(--text-muted);
+}
+
+/* Chat Area */
+.chat-area {
+  background: var(--bg-body);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-color);
+}
+
+.chat-header {
+  padding: 15px 20px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chat-header h3 {
+  font-size: 1.1em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.chat-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85em;
+}
+
+.action-btn:hover {
+  background: var(--bg-body);
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.emergency-btn {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: var(--danger-color);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.emergency-btn:hover {
+  background: var(--danger-color);
+  color: white;
+}
+
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  max-width: 75%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  position: relative;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.message.received {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+  color: var(--text-primary);
+}
+
+.message.sent {
+  background: var(--primary-color);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 2px;
+}
+
+.message.auto {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  color: var(--text-primary);
+  align-self: flex-start;
+  border-left: 3px solid var(--success-color);
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+
+.message-input {
+  padding: 20px;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  gap: 12px;
+}
+
+.message-input input {
+  flex: 1;
+}
+
+.send-btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.send-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.send-btn:disabled {
+  background: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* Readings Panel */
+.readings-panel {
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+}
+
+.readings-panel h3 {
+  padding: 20px;
+  margin: 0;
+  font-size: 1.1em;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.readings-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.reading-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+}
+
+.reading-icon {
+  font-size: 1.5em;
+  color: var(--text-secondary);
+}
+
+.reading-details {
+  flex: 1;
+}
+
+.reading-type {
+  font-size: 0.85em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.reading-value {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.reading-time {
+  font-size: 0.75em;
+  color: var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .gateway-container {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .readings-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .gateway-container {
+    grid-template-columns: 1fr;
+  }
+
+  .conversation-list {
+    display: none;
+    /* In a real app we'd toggle visibility */
+  }
+}
